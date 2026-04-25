@@ -1,8 +1,8 @@
 # Portfolio Part 1: Component Brainstorming
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) then delete this comment -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) then delete this comment -->
-- **Due Date**: <!-- TODO: fill with due date and time (e.g., 10/17 @ 3:10 PM EST) then delete this comment -->
+- **Name**: Chanel Chan
+- **Dot Number**: chan.1003
+- **Due Date**:
 
 ## Assignment Overview
 
@@ -106,23 +106,18 @@ Below is further rationale/explanation for the rubric items above:
 > brainstorming. Plus it helps us get to know you better! Feel free to share
 > images in this section.
 
-<!-- TODO: briefly talk about your interests then delete this comment.
-Also, protip: you can preview what your response looks like by hitting
-the magnifying glass icon in the upper-right corner or pressing CTRL+K and
-then V. This kind of button combination is called a chord, for whatever
-reason -->
+I am interested in stock trading, specifically options trading. I use strategys that involve
+concepts like gamma, delta, vega, and order flow to make trading decisions.
+My goal is to eventually work in finance or fintech.
 
 ## Assignment
 
-<!-- TODO: read the assignment section then delete this comment -->
 
 As previously stated, you are tasked with brainstorming 3 possible components.
 To aid you in this process, we have provided [some example components][example-components]
 that may help you in your brainstorming. All of these components were made at
 some point by one of your peers, so you should feel confident that you can
 accomplish any of them.
-
-<!-- TODO: browse the list of possible projects then delete this comment -->
 
 There is no requirement that you use any of the components listed above.
 If you want to model something else, go for it! Very common early object
@@ -142,8 +137,6 @@ list-like components that have different ways of manipulating the data. Think
 about different ways you might allow a client to manipulate your component.
 
 ### Example Component
-
-<!-- TODO: review this example component then delete this comment -->
 
 To help you brainstorm a few components, we've provided an example below of a
 component you already know well: NaturalNumber. We highly recommend that you
@@ -211,68 +204,107 @@ will likely refine your design to make your implementation easier to use.
 
 > Please use this section to share your designs.
 
-- Component Design #1: <!-- TODO: give component a name then delete this comment -->
+-- Component Design #1: `OptionContract`
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - The purpose of this component is to model a single stock options contract.
+      It stores key information like the strike price, expiration date, option
+      type (call or put), and the Greeks (delta, gamma, vega, theta).
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `double getStrikePrice()`: returns the strike price of the contract
+    - `void setStrikePrice(double price)`: sets the strike price
+    - `String getType()`: returns whether the option is a "call" or "put"
+    - `boolean isExpired(String date)`: returns whether the contract is expired
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
-    answer for each of the following questions):
+    - `boolean isInTheMoney(double stockPrice)`: returns whether the option is in the money
+    - `double intrinsicValue(double stockPrice)`: calculates the intrinsic value
+    - `double timeValue(double stockPrice)`: calculates the time value of the option
+    - `String summary()`: returns a formatted summary of the contract
+  - **Additional Considerations**:
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, because the premium and Greeks change constantly as the stock price
+        and time change, so the component needs to be updatable.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component need any enums or constants (e.g.,
-      `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Possibly a `Greeks` inner class to group delta, gamma, vega, and theta together.
+    - Would this component need any enums or constants (e.g., `Program.Instruction`)?
+      Answer and explain:
+      - Yes, an enum for option type: `CALL` or `PUT`.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. For example, `isInTheMoney` can be implemented by calling `getStrikePrice()`
+        and comparing it to the current stock price. For a call, it's in the money
+        if stock price > strike price.
 
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
+- Component Design #2: `StockOrder`
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - The purpose of this component is to model a stock or options order.
+      It tracks key information like the ticker symbol, order type (buy/sell),
+      quantity, price, and order status. This component is useful for
+      simulating or tracking trades in a portfolio.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `String getTicker()`: returns the ticker symbol of the stock or option
+    - `void setQuantity(int quantity)`: sets the number of shares or contracts
+    - `int getQuantity()`: returns the number of shares or contracts
+    - `boolean isFilled()`: returns whether the order has been filled
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
-    answer for each of the following questions):
+    - `double totalCost()`: calculates the total cost of the order (price x quantity)
+    - `void fill(double executionPrice)`: marks the order as filled at a given price
+    - `double profitLoss(double currentPrice)`: calculates profit or loss based on current price
+    - `String summary()`: returns a formatted summary of the order
+  - **Additional Considerations**:
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, because an order changes state as it goes from pending to filled,
+        and the price and quantity may be updated before execution.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component need any enums or constants (e.g.,
-      `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No, all methods work with primitive types like int, double, and String.
+    - Would this component need any enums or constants (e.g., `Program.Instruction`)?
+      Answer and explain:
+      - Yes, an enum for order type: `BUY` or `SELL`, and possibly one for
+        order status: `PENDING`, `FILLED`, or `CANCELLED`.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. For example, `totalCost()` can be implemented by calling
+        `getQuantity()` and multiplying it by the execution price stored
+        internally.
 
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
+- Component Design #3: `OptionsChain`
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - The purpose of this component is to model an options chain for a given
+      stock. An options chain is a list of all available option contracts for
+      a stock at various strike prices and expiration dates. This component
+      allows a trader to add, remove, and analyze contracts in the chain.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `void addContract(String type, double strikePrice, String expiration)`:
+      adds a new option contract to the chain
+    - `void removeContract(double strikePrice, String type)`: removes a contract
+      from the chain by strike price and type
+    - `int size()`: returns the number of contracts in the chain
+    - `boolean hasContract(double strikePrice, String type)`: returns whether a
+      specific contract exists in the chain
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
-  - **Additional Considerations** (*note*: "I don't know" is an acceptable
-    answer for each of the following questions):
+    - `void filterByExpiration(String date)`: removes all contracts that expire
+      before the given date
+    - `double highestGamma()`: returns the strike price with the highest gamma value
+    - `double maxPain()`: calculates the max pain price for the options chain
+    - `String summary()`: returns a formatted summary of all contracts in the chain
+  - **Additional Considerations**:
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, because contracts are constantly being added and removed as the
+        market changes and new expirations become available.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
-    - Would this component need any enums or constants (e.g.,
-      `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, it would likely use an internal class or pair to associate a
+        strike price with a contract type (call or put).
+    - Would this component need any enums or constants (e.g., `Program.Instruction`)?
+      Answer and explain:
+      - Yes, an enum for option type: `CALL` or `PUT`, similar to the
+        OptionContract component.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. For example, `filterByExpiration()` can be implemented by
+        iterating through all contracts using `size()` and `hasContract()`,
+        then calling `removeContract()` on any that expire before the given date.
 
 ## Post-Assignment
 
@@ -299,13 +331,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
-## YYYY.MM.DD
+## 2026.04.24
 
 ### Added
 
-- Designed a <!-- insert name of component 1 here --> component
-- Designed a <!-- insert name of component 2 here --> component
-- Designed a <!-- insert name of component 3 here --> component
+- Designed an OptionContract component
+- Designed a StockOrder component
+- Designed an OptionsChain component
 ```
 
 Here `YYYY.MM.DD` would be the date of your submission, such as 2024.04.21.
