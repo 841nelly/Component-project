@@ -40,7 +40,6 @@ examples of these.
 
 ## Assignment Checklist
 
-<!-- TODO: browse the checklist then delete this comment -->
 
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
@@ -120,7 +119,15 @@ Below is further rationale/explanation for the rubric items above:
 > discuss how that representation will be restricted (i.e., by convention)
 > and interpreted (i.e., by correspondence).
 
-<!-- TODO: select a representation and explain why -->
+I chose to represent the OptionContract using double, String because an options contract is  just a collection of values like strike price, premium, and the Greeks. There is no need for a complex
+data structure underneath.
+
+Convention: strikePrice > 0, premium >= 0, type is either "call" or "put",
+and expiration is a valid date string in YYYY-MM-DD format.
+
+Correspondence: this = an option contract with the given ticker, type,
+strikePrice, expiration, premium, delta, gamma, vega, and theta.
+
 
 > To start making your kernel implementation, make a branch off of main in your
 > new repo called something like `kernel-implementation`. There are many ways to
@@ -142,7 +149,6 @@ Below is further rationale/explanation for the rubric items above:
 > rebase strategies described [here](https://stackoverflow.com/questions/35790561/working-while-waiting-for-pending-pr)
 > and [here](https://stackoverflow.com/questions/18021888/continue-working-on-a-git-branch-after-making-a-pull-request).
 
-<!-- TODO: make a new branch from main then delete this comment -->
 
 ## Assignment Tasks
 
@@ -163,7 +169,6 @@ completed the assignment.
 
 ### Changelog
 
-<!-- TODO: update CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -178,15 +183,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Calendar Versioning](https://calver.org/) of
 the following form: YYYY.0M.0D.
 
-## YYYY.MM.DD
+### 2026.04.24
 
 ### Added
 
-- Designed kernel implementation for <!-- insert name of component here --> component
-
-### Updated
-
-- Changed design to include ...
+- Designed kernel implementation for OptionContract component
 
 ```
 
